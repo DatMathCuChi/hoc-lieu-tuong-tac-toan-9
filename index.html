@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Liệu Tương Tác Toán 9 – Cung, Dây, Hình Quạt Tròn &amp; Hình Vành Khuyên</title>
+    <style>
+        /* =================================================================
+           1. BIẾN MÀU SẮC & THIẾT LẬP CƠ BẢN (CHẠY HOÀN TOÀN OFFLINE)
+           ================================================================= */
+        :root {
+            --green-dark: #006400;
+            --green-mid: #1b8a3a;
+            --green-fresh: #1b8a3a;
+            --green-soft: #e8f5e9;
+            --green-pale: #f3faf4;
+            --green-border: #c6dfc8;
+            --amber-dark: #d97706;
+            --amber-main: #f59e0b;
+            --amber-soft: #fef3c7;
+            --amber-border: #fcd34d;
+            --red-main: #dc2626;
+            --red-soft: #fef2f2;
+            --text-main: #102a14;
+            --text-muted: #47624b;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0, 60, 0, 0.06);
+            --shadow-md: 0 6px 20px rgba(0, 60, 0, 0.10);
+            --radius-md: 12px;
+            --radius-lg: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--green-pale);
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =================================================================
+           2. ĐỊNH DẠNG TOÁN HỌC (PHÂN SỐ, KÝ HIỆU)
+           ================================================================= */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.22em;
+            line-height: 1.1;
+            font-size: 0.92em;
+        }
+        .frac .num {
+            border-bottom: 1.8px solid currentColor;
+            padding: 0 0.28em 0.12em;
+            font-weight: 700;
+        }
+        .frac .den {
+            padding: 0.12em 0.28em 0;
+            font-weight: 700;
+        }
+
+        /* =================================================================
+           3. HEADER & THANH ĐIỀU HƯỚNG 5 TAB
+           ================================================================= */
+        .app-header {
+            background: linear-gradient(135deg, #004d00 0%, var(--green-dark) 55%, var(--green-mid) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 16px rgba(0, 50, 0, 0.22);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .container {
+            max-width: 1320px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0 10px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: clamp(1.1rem, 1.9vw, 1.45rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .brand-sub {
+            font-size: 0.9rem;
+            color: #d1fae5;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .author-pill {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1.5px solid rgba(252, 211, 77, 0.55);
+            color: #fef3c7;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--amber-main);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 6px 0 12px;
+        }
+
+        .nav-tab {
+            border: none;
+            cursor: pointer;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #e6f4ea;
+            background: rgba(255, 255, 255, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .nav-tab.active {
+            background: var(--white);
+            color: var(--green-dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        }
+
+        /* =================================================================
+           4. BỐ CỤC CHÍNH & THÀNH PHẦN DÙNG CHUNG
+           ================================================================= */
+        .app-main {
+            flex: 1;
+            padding: 20px 0 28px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--green-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .grid-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .title-bar {
+            width: 6px;
+            height: 24px;
+            border-radius: 4px;
+            background: var(--green-dark);
+            display: inline-block;
+        }
+
+        .title-bar.amber {
+            background: var(--amber-dark);
+        }
+
+        /* Nút bấm */
+        .btn {
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 11px 18px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--green-dark);
+            color: var(--white);
+            box-shadow: 0 3px 10px rgba(0, 100, 0, 0.22);
+        }
+        .btn-primary:hover {
+            background: var(--green-mid);
+            transform: translateY(-1px);
+        }
+
+        .btn-amber {
+            background: var(--amber-dark);
+            color: var(--white);
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+        }
+        .btn-amber:hover {
+            background: #b45309;
+            transform: translateY(-1px);
+        }
+
+        .btn-soft {
+            background: var(--green-soft);
+            color: var(--green-dark);
+            border: 1px solid var(--green-border);
+        }
+        .btn-soft:hover {
+            background: var(--green-dark);
+            color: var(--white);
+        }
+
+        .btn-chip {
+            border: 1.5px solid var(--green-border);
+            background: var(--green-pale);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-chip:hover, .btn-chip.active {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+            color: var(--white);
+        }
+        .btn-chip.amber-chip {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            color: #92400e;
+        }
+        .btn-chip.amber-chip:hover, .btn-chip.amber-chip.active {
+            background: var(--amber-dark);
+            border-color: var(--amber-dark);
+            color: var(--white);
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Thanh trượt cỡ lớn cho máy chiếu & cảm ứng */
+        .slider-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .slider-val {
+            background: var(--green-soft);
+            color: var(--green-dark);
+            padding: 3px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            border: 1px solid var(--green-border);
+        }
+        .slider-val.amber {
+            background: var(--amber-soft);
+            color: #92400e;
+            border-color: var(--amber-border);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 11px;
+            border-radius: 999px;
+            background: #cfe2d1;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--green-dark);
+            border: 3px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0, 100, 0, 0.35);
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--green-dark);
+            border: 3px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0, 100, 0, 0.35);
+            cursor: pointer;
+        }
+
+        /* Khung Canvas */
+        .canvas-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 510px;
+            margin: 10px auto 0;
+            border-radius: 14px;
+            background: #fafdfa;
+            border: 1.5px solid #dcebdc;
+            overflow: hidden;
+        }
+
+        canvas.interactive-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .legend-bar {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #e5efe6;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .swatch {
+            width: 18px;
+            height: 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Hộp số liệu */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .stat-box {
+            background: var(--green-pale);
+            border: 1px solid var(--green-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .stat-box.full {
+            grid-column: 1 / -1;
+        }
+        .stat-box.amber {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+        }
+        .stat-box.highlight {
+            background: var(--green-soft);
+            border: 2px solid var(--green-fresh);
+        }
+        .stat-label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--green-dark);
+            margin-top: 2px;
+        }
+        .stat-value.amber {
+            color: #b45309;
+        }
+
+        .badge-diam {
+            display: none;
+            background: var(--amber-soft);
+            color: #92400e;
+            border: 2px solid var(--amber-main);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            animation: popBadge 0.35s ease;
+        }
+        .badge-diam.show {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        @keyframes popBadge {
+            0% { transform: scale(0.9); }
+            60% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        /* Checkbox grid */
+        .chk-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .chk-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 12px;
+            background: var(--green-pale);
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.94rem;
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid transparent;
+        }
+        .chk-item:hover {
+            border-color: var(--green-border);
+        }
+        .chk-item input {
+            width: 19px;
+            height: 19px;
+            accent-color: var(--green-dark);
+            cursor: pointer;
+        }
+
+        /* Bảng Tab 1 */
+        .hero-banner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f9f2 100%);
+        }
+        .hero-tag {
+            display: inline-block;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            border: 1px solid var(--green-border);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .hero-h2 {
+            font-size: clamp(1.45rem, 2.5vw, 2rem);
+            font-weight: 800;
+            color: var(--green-dark);
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+        .info-card {
+            background: var(--green-pale);
+            border: 2px solid var(--green-dark);
+            border-radius: 16px;
+            padding: 18px 20px;
+            min-width: 300px;
+            flex: 0 1 360px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px dashed var(--green-border);
+            font-size: 0.96rem;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        table.yccd-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.98rem;
+        }
+        table.yccd-table th {
+            background: var(--green-dark);
+            color: var(--white);
+            text-align: left;
+            padding: 13px 16px;
+            font-weight: 700;
+        }
+        table.yccd-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #dfece0;
+            vertical-align: top;
+        }
+        table.yccd-table tr:nth-child(even) td {
+            background: #f8fbf8;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid var(--green-border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+        .step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--green-dark);
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Thanh tiến độ tỉ lệ hình quạt (Tab 3) */
+        .ratio-bar-wrap {
+            background: var(--green-pale);
+            border: 1px solid var(--green-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 10px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: #d9e8db;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green-dark), var(--amber-main));
+            border-radius: 999px;
+            transition: width 0.2s ease;
+        }
+
+        /* Formula rows (Tab 3) */
+        .formula-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: var(--green-pale);
+            border: 1px solid var(--green-border);
+        }
+        .formula-row.amber {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+        }
+        .formula-row.highlight {
+            background: var(--green-soft);
+            border: 2px solid var(--green-fresh);
+        }
+
+        /* Tab 4 Mode Switcher & Mini Exercise */
+        .mode-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .mode-btn {
+            border: 2px solid var(--green-border);
+            background: var(--white);
+            color: var(--text-main);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+        .mode-btn:hover {
+            border-color: var(--green-dark);
+            background: var(--green-pale);
+        }
+        .mode-btn.active {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 100, 0, 0.22);
+        }
+
+        .mini-ex-box {
+            background: #fffbeb;
+            border: 2px solid var(--amber-border);
+            border-radius: 14px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+        .mini-ex-title {
+            font-weight: 800;
+            color: #92400e;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .mini-input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        .mini-input {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            font-size: 1rem;
+            font-weight: 700;
+            width: 150px;
+            outline: none;
+        }
+        .mini-input:focus {
+            border-color: var(--green-dark);
+        }
+        .mini-fb {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            display: none;
+        }
+        .mini-fb.ok {
+            display: block;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            border: 1px solid var(--green-fresh);
+        }
+        .mini-fb.err {
+            display: block;
+            background: var(--red-soft);
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Tab 5 Quiz */
+        .quiz-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .quiz-opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .quiz-opt {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--green-border);
+            background: var(--green-pale);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--green-dark);
+            background: var(--green-soft);
+        }
+        .quiz-opt .opt-letter {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--white);
+            border: 1.5px solid var(--green-border);
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .quiz-opt.correct {
+            border-color: var(--green-dark);
+            background: #dcfce7;
+            color: #14532d;
+        }
+        .quiz-opt.wrong {
+            border-color: var(--red-main);
+            background: var(--red-soft);
+            color: #991b1b;
+        }
+        .quiz-feedback {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 14px;
+            border: 2px solid;
+            font-size: 1rem;
+        }
+        .quiz-feedback.ok {
+            display: block;
+            background: var(--green-soft);
+            border-color: var(--green-fresh);
+            color: #14532d;
+        }
+        .quiz-feedback.err {
+            display: block;
+            background: var(--red-soft);
+            border-color: #f87171;
+            color: #7f1d1d;
+        }
+
+        /* Chân trang cố định rõ ràng */
+        .app-footer {
+            background: var(--green-dark);
+            color: #e6f4ea;
+            text-align: center;
+            padding: 14px 18px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            border-top: 3px solid var(--amber-main);
+        }
+
+        /* Thông báo bảo vệ bản quyền (thay thế alert) */
+        .guard-toast {
+            position: fixed;
+            right: 18px;
+            bottom: 22px;
+            z-index: 9999;
+            background: rgba(0, 77, 0, 0.95);
+            color: #fef3c7;
+            border: 1.5px solid var(--amber-main);
+            border-radius: 12px;
+            padding: 11px 16px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 40, 0, 0.28);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            max-width: 380px;
+        }
+        .guard-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive cho Tablet & Điện thoại */
+        @media (max-width: 980px) {
+            .grid-2, .grid-equal {
+                grid-template-columns: 1fr;
+            }
+            .grid-4, .mode-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .grid-4, .mode-bar, .quiz-opts, .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-tab {
+                font-size: 0.88rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- HEADER & ĐIỀU HƯỚNG 5 TAB -->
+    <!-- ===================================================================== -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2">
+                            <circle cx="12" cy="12" r="9" stroke-opacity="0.45"></circle>
+                            <path d="M12 12 L21 12 A9 9 0 0 0 12 3 Z" fill="rgba(252, 211, 77, 0.35)"></path>
+                            <circle cx="12" cy="12" r="1.8" fill="#ffffff"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="brand-title">Học Liệu Tương Tác Toán 9</h1>
+                        <div class="brand-sub">Cung, Dây, Hình Quạt Tròn &amp; Hình Vành Khuyên (Bài 14 &amp; 15 – SGK Kết nối tri thức) • Trường THCS Tân An Hội</div>
+                    </div>
+                </div>
+                <div class="author-pill" id="copyright-header">
+                    <span class="pulse-dot"></span>
+                    <span id="copyright-header-text">Tác giả: Thầy Võ Xum Linh – Tổ Toán - Tin học</span>
+                </div>
+            </div>
+
+            <nav class="nav-tabs" role="tablist" aria-label="Điều hướng 5 tab bài học">
+                <button id="btn-tab1" class="nav-tab active" onclick="switchTab('tab1')">1. Giới thiệu &amp; Mục tiêu</button>
+                <button id="btn-tab2" class="nav-tab" onclick="switchTab('tab2')">2. Cung &amp; Dây (Bài 14)</button>
+                <button id="btn-tab3" class="nav-tab" onclick="switchTab('tab3')">3. Độ dài cung &amp; Hình quạt (Bài 15)</button>
+                <button id="btn-tab4" class="nav-tab" onclick="switchTab('tab4')">4. Hình vành khuyên &amp; Toán thực tế</button>
+                <button id="btn-tab5" class="nav-tab" onclick="switchTab('tab5')">5. Luyện tập tương tác</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- NỘI DUNG CHÍNH -->
+    <!-- ===================================================================== -->
+    <main class="app-main">
+        <div class="container">
+
+            <!-- =============================================================== -->
+            <!-- TAB 1: GIỚI THIỆU & MỤC TIÊU -->
+            <!-- =============================================================== -->
+            <section id="tab1" class="tab-panel active">
+                <div class="stack">
+                    <!-- Banner & Thẻ thông tin tác giả -->
+                    <div class="card hero-banner">
+                        <div style="flex: 1 1 460px;">
+                            <div class="hero-tag">Hội thi Thiết kế Đồ dùng dạy học Số • Năm học 2026 – 2027</div>
+                            <h2 class="hero-h2">Trực quan hóa Chương V – Đường tròn (Toán 9)</h2>
+                            <p style="font-size: 1.04rem; color: var(--text-muted); margin-bottom: 16px;">
+                                Đồ dùng dạy học số được thiết kế chuyên sâu cho <strong style="color: var(--green-dark);">Bài 14: Cung và dây của một đường tròn</strong> và <strong style="color: var(--green-dark);">Bài 15: Độ dài cung tròn, diện tích hình quạt tròn và hình vành khuyên</strong>. Ứng dụng chạy hoàn toàn <strong>offline</strong> trên mọi trình duyệt, tối ưu trình chiếu lớp học 16:9, hỗ trợ thao tác kéo thả trực tiếp bằng chuột và màn hình cảm ứng.
+                            </p>
+                            <div class="chip-group">
+                                <button class="btn btn-primary" onclick="switchTab('tab2')">Khám phá Bài 14 →</button>
+                                <button class="btn btn-soft" onclick="switchTab('tab3')">Khám phá Bài 15 →</button>
+                                <button class="btn btn-amber" onclick="switchTab('tab4')">Bài toán Thực tế →</button>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div style="font-size: 1.08rem; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid var(--green-dark);">
+                                THÔNG TIN SẢN PHẨM DỰ THI
+                            </div>
+                            <div class="info-row"><span style="color: var(--text-muted);">Tác giả:</span><strong id="copyright-tab1">Thầy Võ Xum Linh</strong></div>
+                            <div class="info-row"><span style="color: var(--text-muted);">Tổ chuyên môn:</span><strong>Tổ Toán - Tin học</strong></div>
+                            <div class="info-row"><span style="color: var(--text-muted);">Đơn vị:</span><strong>Trường THCS Tân An Hội</strong></div>
+                            <div class="info-row"><span style="color: var(--text-muted);">Năm học:</span><strong>2026 – 2027</strong></div>
+                            <div class="info-row"><span style="color: var(--text-muted);">Sách giáo khoa:</span><strong style="color: var(--green-dark);">Kết nối tri thức – Toán 9</strong></div>
+                            <div class="info-row"><span style="color: var(--text-muted);">Vận hành:</span><strong style="color: var(--amber-dark);">Offline 100% • Không đăng nhập</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng Yêu cầu cần đạt -->
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <div style="padding: 16px 20px; background: var(--green-soft); border-bottom: 1px solid var(--green-border);">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar"></span> Yêu cầu cần đạt (Chương trình GDPT 2018)</h3>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table class="yccd-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 24%;">Nhóm mục tiêu</th>
+                                        <th>Nội dung cụ thể học sinh đạt được sau tiết học</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong style="color: var(--green-dark);">Kiến thức Bài 14<br>(Cung &amp; Dây)</strong></td>
+                                        <td>
+                                            • Nhận biết dây cung, đường kính và chứng minh trong các dây của đường tròn, <strong>đường kính là dây lớn nhất</strong> (AB ≤ 2R).<br>
+                                            • Nhận biết góc ở tâm, cung nhỏ, cung lớn; tính chính xác số đo cung nhỏ và cung lớn theo góc ở tâm.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong style="color: var(--green-dark);">Kiến thức Bài 15<br>(Cung, Quạt, Vành khuyên)</strong></td>
+                                        <td>
+                                            • Thiết lập và vận dụng công thức tính độ dài cung tròn <strong>l = (n/180)πR</strong>, diện tích hình quạt tròn <strong>S<sub>q</sub> = (n/360)πR² = l·R/2</strong>.<br>
+                                            • Tính được diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm: <strong>S = π(R² − r²)</strong>.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong style="color: #b45309;">Năng lực Toán học</strong></td>
+                                        <td>
+                                            • <strong>Tư duy &amp; lập luận:</strong> Trực tiếp quan sát hình động để phát hiện mối quan hệ tỉ lệ thuận giữa góc ở tâm, độ dài cung và diện tích hình quạt.<br>
+                                            • <strong>Mô hình hóa thực tiễn:</strong> Vận dụng giải quyết bài toán sân trường THCS Tân An Hội, đồng hồ lớp học, chia bánh liên hoan.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong style="color: var(--green-fresh);">Năng lực Số</strong></td>
+                                        <td>
+                                            • Chủ động điều khiển đối tượng hình học động trên thiết bị số để tự kiểm chứng định lí và công thức.<br>
+                                            • Tự luyện tập, tự đánh giá năng lực bản thân qua hệ thống trắc nghiệm ngẫu nhiên có giải thích từng bước.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Hướng dẫn sử dụng 4 bước -->
+                    <div>
+                        <h3 class="section-title"><span class="title-bar amber"></span> Hướng dẫn sử dụng nhanh trong 4 bước</h3>
+                        <div class="grid-4">
+                            <div class="step-card">
+                                <div class="step-num">1</div>
+                                <h4 style="font-size: 1.04rem; color: var(--green-dark); margin-bottom: 6px;">Khám phá Cung &amp; Dây</h4>
+                                <p style="font-size: 0.93rem; color: var(--text-muted);">Mở <strong>Tab 2</strong>, kéo thả điểm A, B hoặc bấm nút góc <strong>180°</strong> để học sinh tự kiểm chứng đường kính là dây lớn nhất.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-num">2</div>
+                                <h4 style="font-size: 1.04rem; color: var(--green-dark); margin-bottom: 6px;">Xây dựng Công thức</h4>
+                                <p style="font-size: 0.93rem; color: var(--text-muted);">Mở <strong>Tab 3</strong>, kéo điểm B hoặc thanh trượt n° để quan sát tỉ lệ phần hình tròn và bảng công thức chính xác theo π / gần đúng.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-num">3</div>
+                                <h4 style="font-size: 1.04rem; color: var(--green-dark); margin-bottom: 6px;">Gắn kết Thực tiễn</h4>
+                                <p style="font-size: 0.93rem; color: var(--text-muted);">Mở <strong>Tab 4</strong>, tương tác với bồn hoa sân trường THCS Tân An Hội, đồng hồ lớp 9C3, bánh Pizza lớp 9C3 và làm ngay câu hỏi vận dụng.</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-num">4</div>
+                                <h4 style="font-size: 1.04rem; color: var(--green-dark); margin-bottom: 6px;">Luyện tập &amp; Đánh giá</h4>
+                                <p style="font-size: 0.93rem; color: var(--text-muted);">Mở <strong>Tab 5</strong> tổ chức trò chơi 10 câu trắc nghiệm ngẫu nhiên trên lớp hoặc cho học sinh tự ôn tập tại nhà.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- TAB 2: CUNG & DÂY (BÀI 14) -->
+            <!-- =============================================================== -->
+            <section id="tab2" class="tab-panel">
+                <div class="grid-2">
+                    <!-- Canvas trái -->
+                    <div class="card">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                            <div>
+                                <h2 class="section-title" style="margin-bottom: 2px;"><span class="title-bar"></span> Mô hình tương tác: Cung &amp; Dây</h2>
+                                <p style="font-size: 0.92rem; color: var(--text-muted);">Kéo thả trực tiếp điểm <strong style="color: var(--amber-dark);">A</strong> hoặc <strong style="color: var(--amber-dark);">B</strong> trên đường tròn</p>
+                            </div>
+                            <div id="t2-diam-badge" class="badge-diam">★ AB là đường kính – Dây lớn nhất của đường tròn!</div>
+                        </div>
+
+                        <div class="canvas-wrap">
+                            <canvas id="canvas-tab2" class="interactive-canvas"></canvas>
+                        </div>
+
+                        <div class="legend-bar">
+                            <span class="legend-item"><span class="swatch" style="background: #d97706;"></span> Cung nhỏ AmB</span>
+                            <span class="legend-item"><span class="swatch" style="background: #006400;"></span> Cung lớn AnB</span>
+                            <span class="legend-item"><span class="swatch" style="background: #16a34a;"></span> Dây AB</span>
+                            <span class="legend-item"><span class="swatch" style="border-top: 3px dashed #64748b; height: 0;"></span> Đường kính 2R</span>
+                        </div>
+                    </div>
+
+                    <!-- Điều khiển & Số liệu phải -->
+                    <div class="stack">
+                        <div class="card stack">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar"></span> Điều khiển tham số</h3>
+
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <label for="t2-r">Bán kính R:</label>
+                                    <span id="t2-r-val" class="slider-val">6 cm</span>
+                                </div>
+                                <input id="t2-r" type="range" min="2" max="10" step="0.5" value="6">
+                            </div>
+
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <label for="t2-n">Góc quay giữa OA và OB (n°):</label>
+                                    <span id="t2-n-val" class="slider-val amber">90°</span>
+                                </div>
+                                <input id="t2-n" type="range" min="10" max="350" step="1" value="90">
+                            </div>
+
+                            <div>
+                                <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">Chọn nhanh góc đặc biệt:</div>
+                                <div class="chip-group">
+                                    <button class="btn-chip" onclick="setTab2Angle(30)">30°</button>
+                                    <button class="btn-chip" onclick="setTab2Angle(60)">60°</button>
+                                    <button class="btn-chip" onclick="setTab2Angle(90)">90°</button>
+                                    <button class="btn-chip" onclick="setTab2Angle(120)">120°</button>
+                                    <button class="btn-chip amber-chip" onclick="setTab2Angle(180)">180° (Đường kính)</button>
+                                    <button class="btn-chip" onclick="setTab2Angle(240)">240°</button>
+                                </div>
+                            </div>
+
+                            <div style="border-top: 1px solid #e5efe6; padding-top: 12px;">
+                                <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">Bật / tắt lớp hiển thị:</div>
+                                <div class="chk-grid">
+                                    <label class="chk-item"><input id="t2-chk-chord" type="checkbox" checked> Dây AB</label>
+                                    <label class="chk-item"><input id="t2-chk-minor" type="checkbox" checked> Cung nhỏ</label>
+                                    <label class="chk-item"><input id="t2-chk-major" type="checkbox" checked> Cung lớn</label>
+                                    <label class="chk-item"><input id="t2-chk-angle" type="checkbox" checked> Góc ở tâm</label>
+                                    <label class="chk-item" style="grid-column: 1 / -1;"><input id="t2-chk-diam" type="checkbox" checked> Đường kính tham chiếu (2R)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card stack">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar amber"></span> Bảng số liệu tự động cập nhật</h3>
+                            <div class="stat-grid">
+                                <div class="stat-box">
+                                    <div class="stat-label">Bán kính R</div>
+                                    <div id="t2-out-r" class="stat-value">6 cm</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Đường kính 2R</div>
+                                    <div id="t2-out-2r" class="stat-value">12 cm</div>
+                                </div>
+                                <div class="stat-box amber">
+                                    <div class="stat-label">Số đo cung nhỏ AmB</div>
+                                    <div id="t2-out-minor" class="stat-value amber">90°</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Số đo cung lớn AnB</div>
+                                    <div id="t2-out-major" class="stat-value">270°</div>
+                                </div>
+                                <div class="stat-box highlight full" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                                    <div>
+                                        <div class="stat-label">Độ dài dây AB = 2R·sin(n/2)</div>
+                                        <div id="t2-out-ab" class="stat-value" style="font-size: 1.45rem;">8,49 cm</div>
+                                    </div>
+                                    <div id="t2-out-cmp" style="background: var(--white); color: var(--green-dark); padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 1.05rem; border: 1.5px solid var(--green-fresh);">
+                                        AB &lt; 2R
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="t2-note" style="padding: 12px 14px; border-radius: 12px; background: var(--green-pale); border: 1px solid var(--green-border); font-size: 0.96rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- TAB 3: ĐỘ DÀI CUNG & HÌNH QUẠT TRÒN (BÀI 15) -->
+            <!-- =============================================================== -->
+            <section id="tab3" class="tab-panel">
+                <div class="grid-equal">
+                    <!-- Canvas trái -->
+                    <div class="card">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                            <div>
+                                <h2 class="section-title" style="margin-bottom: 2px;"><span class="title-bar"></span> Độ dài cung &amp; Hình quạt tròn</h2>
+                                <p style="font-size: 0.92rem; color: var(--text-muted);">Điểm A cố định, kéo điểm <strong style="color: var(--green-dark);">B</strong> quanh đường tròn để đổi góc n°</p>
+                            </div>
+                        </div>
+
+                        <div class="canvas-wrap">
+                            <canvas id="canvas-tab3" class="interactive-canvas"></canvas>
+                        </div>
+
+                        <!-- Thanh trực quan tỉ lệ hình quạt so với cả hình tròn -->
+                        <div class="ratio-bar-wrap">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.98rem;">
+                                <span>Tỉ lệ hình quạt so với cả hình tròn:</span>
+                                <span id="t3-ratio-text" style="color: var(--green-dark);">1/4 hình tròn (25%)</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="t3-ratio-fill" class="progress-fill" style="width: 25%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Điều khiển & Công thức phải -->
+                    <div class="stack">
+                        <div class="card stack">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar"></span> Điều chỉnh bán kính R &amp; góc n°</h3>
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <label for="t3-r">Bán kính R:</label>
+                                    <span id="t3-r-val" class="slider-val">6 cm</span>
+                                </div>
+                                <input id="t3-r" type="range" min="2" max="12" step="1" value="6">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <label for="t3-n">Góc ở tâm n°:</label>
+                                    <span id="t3-n-val" class="slider-val amber">90°</span>
+                                </div>
+                                <input id="t3-n" type="range" min="10" max="360" step="5" value="90">
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">Nút chọn góc đặc biệt:</div>
+                                <div class="chip-group">
+                                    <button class="btn-chip" onclick="setTab3Angle(30)">30°</button>
+                                    <button class="btn-chip" onclick="setTab3Angle(45)">45°</button>
+                                    <button class="btn-chip" onclick="setTab3Angle(60)">60°</button>
+                                    <button class="btn-chip" onclick="setTab3Angle(90)">90°</button>
+                                    <button class="btn-chip" onclick="setTab3Angle(120)">120°</button>
+                                    <button class="btn-chip" onclick="setTab3Angle(180)">180°</button>
+                                    <button class="btn-chip" onclick="setTab3Angle(270)">270°</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card stack">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar amber"></span> Bảng công thức động (π ≈ 3,14)</h3>
+
+                            <div class="formula-row">
+                                <div>
+                                    <div class="stat-label">Chu vi đường tròn</div>
+                                    <div style="font-size: 1.08rem; font-weight: 800;">C = 2πR</div>
+                                </div>
+                                <div id="t3-out-c" style="font-size: 1.1rem; font-weight: 800; color: var(--green-dark); text-align: right;"></div>
+                            </div>
+
+                            <div class="formula-row amber">
+                                <div>
+                                    <div class="stat-label" style="color: #92400e;">Độ dài cung tròn n°</div>
+                                    <div style="font-size: 1.08rem; font-weight: 800; color: #78350f;">
+                                        l = <span class="frac"><span class="num">n</span><span class="den">180</span></span>πR
+                                    </div>
+                                </div>
+                                <div id="t3-out-l" style="font-size: 1.12rem; font-weight: 800; color: #b45309; text-align: right;"></div>
+                            </div>
+
+                            <div class="formula-row">
+                                <div>
+                                    <div class="stat-label">Diện tích hình tròn</div>
+                                    <div style="font-size: 1.08rem; font-weight: 800;">S = πR²</div>
+                                </div>
+                                <div id="t3-out-s" style="font-size: 1.1rem; font-weight: 800; color: var(--green-dark); text-align: right;"></div>
+                            </div>
+
+                            <div class="formula-row highlight">
+                                <div>
+                                    <div class="stat-label" style="color: var(--green-dark);">Diện tích hình quạt tròn</div>
+                                    <div style="font-size: 1.08rem; font-weight: 800; color: var(--green-dark);">
+                                        S<sub>q</sub> = <span class="frac"><span class="num">n</span><span class="den">360</span></span>πR² = <span class="frac"><span class="num">l · R</span><span class="den">2</span></span>
+                                    </div>
+                                </div>
+                                <div id="t3-out-sq" style="font-size: 1.15rem; font-weight: 800; color: var(--green-dark); text-align: right;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- TAB 4: HÌNH VÀNH KHUYÊN & 3 BÀI TẬP THỰC TẾ -->
+            <!-- =============================================================== -->
+            <section id="tab4" class="tab-panel">
+                <!-- Thanh chọn 4 chế độ -->
+                <div class="mode-bar">
+                    <button id="m4-annulus" class="mode-btn active" onclick="setTab4Mode('annulus')">1. Hình vành khuyên tổng quát</button>
+                    <button id="m4-school" class="mode-btn" onclick="setTab4Mode('school')">2. Sân trường THCS Tân An Hội</button>
+                    <button id="m4-clock" class="mode-btn" onclick="setTab4Mode('clock')">3. Đồng hồ lớp học 9C3</button>
+                    <button id="m4-pizza" class="mode-btn" onclick="setTab4Mode('pizza')">4. Liên hoan bánh Pizza lớp 9C3</button>
+                </div>
+
+                <div class="grid-equal">
+                    <!-- Canvas minh họa động -->
+                    <div class="card">
+                        <h2 id="t4-canvas-title" class="section-title" style="margin-bottom: 4px;"><span class="title-bar"></span> Mô hình Hình vành khuyên (O; R) và (O; r)</h2>
+                        <p id="t4-canvas-sub" style="font-size: 0.93rem; color: var(--text-muted);">Điều chỉnh bán kính lớn R và bán kính nhỏ r (luôn đảm bảo R &gt; r)</p>
+                        <div class="canvas-wrap">
+                            <canvas id="canvas-tab4" class="interactive-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Điều khiển + Tính toán + Bài tập vận dụng kiểm tra ngay -->
+                    <div class="card">
+                        <!-- CHẾ ĐỘ 1: HÌNH VÀNH KHUYÊN TỔNG QUÁT -->
+                        <div id="panel-annulus" class="stack">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar"></span> Tham số hai đường tròn đồng tâm</h3>
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-ann-R">Bán kính lớn R:</label><span id="t4-ann-R-val" class="slider-val">8 cm</span></div>
+                                <input id="t4-ann-R" type="range" min="4" max="12" step="1" value="8">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-ann-r">Bán kính nhỏ r:</label><span id="t4-ann-r-val" class="slider-val amber">5 cm</span></div>
+                                <input id="t4-ann-r" type="range" min="1" max="7" step="1" value="5">
+                            </div>
+                            <div id="t4-ann-out" class="stat-box highlight"></div>
+
+                            <!-- Câu hỏi vận dụng nhỏ -->
+                            <div class="mini-ex-box">
+                                <div class="mini-ex-title">Bài tập vận dụng nhanh (Kiểm tra ngay):</div>
+                                <p style="font-size: 0.96rem;">Cho hình vành khuyên có bán kính ngoài <strong>R = 10 cm</strong> và bán kính trong <strong>r = 6 cm</strong>. Diện tích hình vành khuyên bằng bao nhiêu <strong>π cm²</strong>? (Chỉ nhập phần hệ số trước π)</p>
+                                <div class="mini-input-row">
+                                    <input id="ex-ann-in" class="mini-input" type="number" placeholder="Ví dụ: 64">
+                                    <span style="font-weight: 800;">π cm²</span>
+                                    <button class="btn btn-primary" onclick="checkMiniEx('annulus')">Kiểm tra</button>
+                                </div>
+                                <div id="ex-ann-fb" class="mini-fb"></div>
+                            </div>
+                        </div>
+
+                        <!-- CHẾ ĐỘ 2: SÂN TRƯỜNG THCS TÂN AN HỘI -->
+                        <div id="panel-school" class="stack" style="display: none;">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar"></span> Bồn hoa &amp; Lối đi sân trường THCS Tân An Hội</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted);">Tại sân trường THCS Tân An Hội có bồn hoa hình tròn trồng cây xanh (bán kính r) và lối đi lát gạch vuông 50cm × 50cm xung quanh (bán kính ngoài R, mỗi m² cần 4 viên gạch).</p>
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-sch-R">Bán kính ngoài lối đi (R):</label><span id="t4-sch-R-val" class="slider-val">6 m</span></div>
+                                <input id="t4-sch-R" type="range" min="4" max="12" step="0.5" value="6">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-sch-r">Bán kính bồn hoa (r):</label><span id="t4-sch-r-val" class="slider-val amber">4 m</span></div>
+                                <input id="t4-sch-r" type="range" min="2" max="5.5" step="0.5" value="4">
+                            </div>
+                            <div id="t4-sch-out" class="stat-box highlight"></div>
+
+                            <div class="mini-ex-box">
+                                <div class="mini-ex-title">Bài tập vận dụng nhanh (Kiểm tra ngay):</div>
+                                <p style="font-size: 0.96rem;">Nếu bồn hoa sân trường có bán kính <strong>r = 3 m</strong> và lối đi xung quanh có bán kính ngoài <strong>R = 5 m</strong> (lấy π ≈ 3,14), cần tối thiểu bao nhiêu <strong>viên gạch</strong> 50cm × 50cm (4 viên/m²) để lát kín lối đi?</p>
+                                <div class="mini-input-row">
+                                    <input id="ex-sch-in" class="mini-input" type="number" placeholder="Ví dụ: 201">
+                                    <span style="font-weight: 800;">viên gạch</span>
+                                    <button class="btn btn-primary" onclick="checkMiniEx('school')">Kiểm tra</button>
+                                </div>
+                                <div id="ex-sch-fb" class="mini-fb"></div>
+                            </div>
+                        </div>
+
+                        <!-- CHẾ ĐỘ 3: ĐỒNG HỒ LỚP HỌC 9C3 -->
+                        <div id="panel-clock" class="stack" style="display: none;">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar amber"></span> Mặt đồng hồ treo tường lớp học 9C3</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted);">Mỗi phút trôi qua, kim phút đồng hồ lớp 9C3 quay được góc 6°. Điều chỉnh thời gian t và độ dài kim phút R để quan sát phần hình quạt kim quét qua.</p>
+
+                            <div class="chip-group">
+                                <button class="btn-chip amber-chip" onclick="setClockPreset(15)">15 phút ra chơi</button>
+                                <button class="btn-chip amber-chip" onclick="setClockPreset(45)">45 phút (1 tiết Toán)</button>
+                                <button class="btn-chip" onclick="setClockPreset(30)">30 phút</button>
+                            </div>
+
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-clk-t">Thời gian trôi qua (t):</label><span id="t4-clk-t-val" class="slider-val amber">15 phút</span></div>
+                                <input id="t4-clk-t" type="range" min="5" max="60" step="5" value="15">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-clk-r">Chiều dài kim phút (R):</label><span id="t4-clk-r-val" class="slider-val">12 cm</span></div>
+                                <input id="t4-clk-r" type="range" min="6" max="20" step="2" value="12">
+                            </div>
+                            <div id="t4-clk-out" class="stat-box highlight"></div>
+
+                            <div class="mini-ex-box">
+                                <div class="mini-ex-title">Bài tập vận dụng nhanh (Kiểm tra ngay):</div>
+                                <p style="font-size: 0.96rem;">Trong <strong>1 tiết Toán (45 phút)</strong>, kim phút đồng hồ lớp 9C3 dài <strong>R = 12 cm</strong> quay được góc 270°. Quãng đường đầu kim đi được bằng bao nhiêu <strong>π cm</strong>? (Chỉ nhập phần hệ số trước π)</p>
+                                <div class="mini-input-row">
+                                    <input id="ex-clk-in" class="mini-input" type="number" placeholder="Ví dụ: 18">
+                                    <span style="font-weight: 800;">π cm</span>
+                                    <button class="btn btn-primary" onclick="checkMiniEx('clock')">Kiểm tra</button>
+                                </div>
+                                <div id="ex-clk-fb" class="mini-fb"></div>
+                            </div>
+                        </div>
+
+                        <!-- CHẾ ĐỘ 4: LIÊN HOAN BÁNH PIZZA LỚP 9C3 -->
+                        <div id="panel-pizza" class="stack" style="display: none;">
+                            <h3 class="section-title" style="margin: 0;"><span class="title-bar amber"></span> Liên hoan bánh Pizza lớp 9C3</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted);">Chiếc bánh Pizza hình tròn bán kính R trong buổi liên hoan lớp 9C3 được chia đều thành k miếng hình quạt bằng nhau. Chọn số miếng m để tính độ dài viền bánh và diện tích của 1 miếng hoặc nhiều miếng bánh.</p>
+
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-pz-r">Bán kính bánh Pizza (R):</label><span id="t4-pz-r-val" class="slider-val">16 cm</span></div>
+                                <input id="t4-pz-r" type="range" min="10" max="24" step="2" value="16">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-pz-k">Tổng số miếng cắt bằng nhau (k):</label><span id="t4-pz-k-val" class="slider-val amber">8 miếng</span></div>
+                                <input id="t4-pz-k" type="range" min="2" max="12" step="1" value="8">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header"><label for="t4-pz-m">Số miếng bánh chọn tính (m):</label><span id="t4-pz-m-val" class="slider-val">1 miếng</span></div>
+                                <input id="t4-pz-m" type="range" min="1" max="8" step="1" value="1">
+                            </div>
+                            <div id="t4-pz-out" class="stat-box highlight"></div>
+
+                            <div class="mini-ex-box">
+                                <div class="mini-ex-title">Bài tập vận dụng nhanh (Kiểm tra ngay):</div>
+                                <p style="font-size: 0.96rem;">Trong buổi liên hoan lớp 9C3, chiếc bánh Pizza bán kính <strong>R = 12 cm</strong> được cắt đều thành <strong>6 miếng</strong>. Diện tích của <strong>2 miếng bánh</strong> bằng bao nhiêu <strong>π cm²</strong>? (Chỉ nhập phần hệ số trước π)</p>
+                                <div class="mini-input-row">
+                                    <input id="ex-pz-in" class="mini-input" type="number" placeholder="Ví dụ: 48">
+                                    <span style="font-weight: 800;">π cm²</span>
+                                    <button class="btn btn-primary" onclick="checkMiniEx('pizza')">Kiểm tra</button>
+                                </div>
+                                <div id="ex-pz-fb" class="mini-fb"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- TAB 5: LUYỆN TẬP TƯƠNG TÁC ("CHINH PHỤC ĐƯỜNG TRÒN") -->
+            <!-- =============================================================== -->
+            <section id="tab5" class="tab-panel">
+                <div class="quiz-wrap stack">
+                    <div class="card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;">
+                        <div>
+                            <h2 class="section-title" style="margin-bottom: 2px;"><span class="title-bar amber"></span> Trò chơi: Chinh phục Đường tròn</h2>
+                            <p style="font-size: 0.94rem; color: var(--text-muted);">10 câu hỏi trắc nghiệm sinh ngẫu nhiên mỗi lượt • Không yêu cầu đăng nhập</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                            <div style="background: var(--green-soft); border: 2px solid var(--green-dark); color: var(--green-dark); padding: 8px 16px; border-radius: 12px; font-weight: 800; font-size: 1.1rem;">
+                                Điểm: <span id="qz-score">0</span> / 10
+                            </div>
+                            <button class="btn btn-primary" onclick="startQuiz()">Làm lượt mới</button>
+                        </div>
+                    </div>
+
+                    <!-- Tiến độ -->
+                    <div class="card" style="padding: 14px 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.96rem;">
+                            <span id="qz-progress-txt">Câu 1 / 10</span>
+                            <span id="qz-topic" style="background: var(--amber-soft); color: #92400e; padding: 4px 12px; border-radius: 999px; font-size: 0.88rem;">Chủ đề</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="qz-progress-bar" class="progress-fill" style="width: 10%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Khung câu hỏi -->
+                    <div id="qz-card" class="card">
+                        <div id="qz-question" style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); line-height: 1.45;"></div>
+                        <div id="qz-options" class="quiz-opts"></div>
+                        <div id="qz-feedback" class="quiz-feedback">
+                            <div id="qz-fb-title" style="font-weight: 800; font-size: 1.08rem; margin-bottom: 6px;"></div>
+                            <div id="qz-fb-explain"></div>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+                            <button id="qz-next" class="btn btn-amber" style="display: none;" onclick="nextQuiz()">Câu tiếp theo →</button>
+                        </div>
+                    </div>
+
+                    <!-- Tổng kết -->
+                    <div id="qz-summary" class="card" style="display: none; text-align: center; padding: 34px 24px;">
+                        <div style="width: 78px; height: 78px; margin: 0 auto 14px; border-radius: 50%; background: var(--green-soft); border: 3px solid var(--green-dark); color: var(--amber-dark); font-size: 2.4rem; display: flex; align-items: center; justify-content: center; font-weight: 800;">★</div>
+                        <h3 style="font-size: 1.7rem; font-weight: 800; color: var(--green-dark);">Hoàn thành lượt luyện tập!</h3>
+                        <div style="font-size: 2.8rem; font-weight: 900; color: var(--amber-dark); margin: 10px 0;">
+                            <span id="qz-final-score">0</span> / 10 điểm
+                        </div>
+                        <p id="qz-final-msg" style="font-size: 1.08rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 22px;"></p>
+                        <div class="chip-group" style="justify-content: center;">
+                            <button class="btn btn-primary" onclick="startQuiz()">Làm lượt mới (Đề ngẫu nhiên)</button>
+                            <button class="btn btn-soft" onclick="switchTab('tab2')">Quay lại Học liệu tương tác</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CHÂN TRANG (FOOTER) CÁ NHÂN HÓA -->
+    <!-- ===================================================================== -->
+    <footer class="app-footer" id="copyright-footer">
+        Sản phẩm dự thi Thiết kế đồ dùng dạy học số | Tác giả: Thầy Võ Xum Linh – Tổ Toán - Tin học, Trường THCS Tân An Hội | Năm học 2026–2027
+    </footer>
+
+    <!-- Hộp thông báo bản quyền -->
+    <div id="guard-toast" class="guard-toast" role="status" aria-live="polite"></div>
+
+    <!-- ===================================================================== -->
+    <!-- MÃ JAVASCRIPT ĐIỀU KHIỂN TOÀN BỘ 5 TAB (OFFLINE 100%) -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =================================================================
+           1. HÀM TIỆN ÍCH TOÁN HỌC & HIỂN THỊ
+           ================================================================= */
+        const PI_VAL = 3.14;
+
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a));
+            b = Math.abs(Math.round(b));
+            while (b !== 0) {
+                let t = b;
+                b = a % b;
+                a = t;
+            }
+            return a || 1;
+        }
+
+        function fmtVN(num, dec = 2) {
+            const fixed = Number(num).toFixed(dec);
+            return parseFloat(fixed).toString().replace('.', ',');
+        }
+
+        function fmtFracHTML(num, den) {
+            const g = gcd(num, den);
+            const n = Math.round(num / g);
+            const d = Math.round(den / g);
+            if (d === 1) return `${n}`;
+            return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+        }
+
+        function fmtPiFracHTML(num, den) {
+            const g = gcd(num, den);
+            const n = Math.round(num / g);
+            const d = Math.round(den / g);
+            if (d === 1) return n === 1 ? 'π' : `${n}π`;
+            return `<span class="frac"><span class="num">${n === 1 ? '' : n}π</span><span class="den">${d}</span></span>`;
+        }
+
+        function setupCanvas(canvas) {
+            const rect = canvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return null;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { ctx, w: rect.width, h: rect.height };
+        }
+
+        function drawPointHandle(ctx, x, y, label, color, cx, cy) {
+            ctx.beginPath();
+            ctx.arc(x, y, 10, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+
+            const dx = x - cx, dy = y - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            ctx.font = '800 18px sans-serif';
+            ctx.fillStyle = '#102a14';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, x + (dx / dist) * 24, y + (dy / dist) * 24);
+        }
+
+        /* =================================================================
+           2. ĐIỀU HƯỚNG 5 TAB
+           ================================================================= */
+        let currentTab = 'tab1';
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + tabId).classList.add('active');
+
+            requestAnimationFrame(() => {
+                if (tabId === 'tab2') drawTab2();
+                if (tabId === 'tab3') drawTab3();
+                if (tabId === 'tab4') drawTab4();
+            });
+        }
+
+        /* =================================================================
+           3. TAB 2: CUNG & DÂY (BÀI 14)
+           ================================================================= */
+        const t2 = {
+            R: 6,
+            angA: 0,      // độ (ngược chiều kim đồng hồ từ trục Ox)
+            angB: 90,     // độ
+            dragging: null
+        };
+
+        // Góc quay dương từ A đến B theo ngược chiều kim đồng hồ (10..350)
+        function getT2SweepDeg() {
+            let d = (t2.angB - t2.angA) % 360;
+            if (d < 0) d += 360;
+            return Math.round(d);
+        }
+
+        function setTab2Angle(deg) {
+            t2.angA = 0;
+            t2.angB = deg;
+            document.getElementById('t2-n').value = deg;
+            drawTab2();
+        }
+
+        function drawTab2() {
+            const canvas = document.getElementById('canvas-tab2');
+            const s = setupCanvas(canvas);
+            if (!s) return;
+            const { ctx, w, h } = s;
+
+            const cx = w / 2, cy = h / 2;
+            const maxPx = Math.min(w, h) * 0.39;
+            const minPx = Math.min(w, h) * 0.16;
+            const rad = minPx + ((t2.R - 2) / 8) * (maxPx - minPx);
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Chuyển sang tọa độ canvas (trục y hướng xuống => dùng dấu trừ cho góc ngược chiều kim đồng hồ)
+            const rA = -(t2.angA * Math.PI) / 180;
+            const rB = -(t2.angB * Math.PI) / 180;
+            const ax = cx + rad * Math.cos(rA);
+            const ay = cy + rad * Math.sin(rA);
+            const bx = cx + rad * Math.cos(rB);
+            const by = cy + rad * Math.sin(rB);
+
+            const sweep = getT2SweepDeg();
+            const minorDeg = sweep <= 180 ? sweep : 360 - sweep;
+            const majorDeg = 360 - minorDeg;
+            const minorCCW = sweep <= 180; // true => cung nhỏ đi ngược chiều KĐH từ A->B
+
+            const showChord = document.getElementById('t2-chk-chord').checked;
+            const showMinor = document.getElementById('t2-chk-minor').checked;
+            const showMajor = document.getElementById('t2-chk-major').checked;
+            const showAngle = document.getElementById('t2-chk-angle').checked;
+            const showDiam = document.getElementById('t2-chk-diam').checked;
+
+            // Đường tròn nền mảnh
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Cung lớn AnB (xanh lá đậm)
+            if (showMajor && minorDeg < 180) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, rad, rA, rB, !minorCCW);
+                ctx.strokeStyle = '#006400';
+                ctx.lineWidth = 6;
+                ctx.stroke();
+
+                const midMajorDeg = minorCCW ? t2.angA - majorDeg / 2 : t2.angA + majorDeg / 2;
+                const mr = -(midMajorDeg * Math.PI) / 180;
+                ctx.font = 'bold 16px sans-serif';
+                ctx.fillStyle = '#006400';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('n', cx + (rad + 20) * Math.cos(mr), cy + (rad + 20) * Math.sin(mr));
+            }
+
+            // Cung nhỏ AmB (vàng cam nổi bật)
+            if (showMinor) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, rad, rA, rB, minorCCW);
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 7;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                const midMinorDeg = minorCCW ? t2.angA + minorDeg / 2 : t2.angA - minorDeg / 2;
+                const mr = -(midMinorDeg * Math.PI) / 180;
+                ctx.font = 'bold 16px sans-serif';
+                ctx.fillStyle = '#b45309';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('m', cx + (rad + 20) * Math.cos(mr), cy + (rad + 20) * Math.sin(mr));
+            }
+
+            // Đường kính tham chiếu nét đứt đi qua A và O
+            if (showDiam) {
+                const ox = cx - rad * Math.cos(rA);
+                const oy = cy - rad * Math.sin(rA);
+                ctx.save();
+                ctx.setLineDash([7, 6]);
+                ctx.beginPath();
+                ctx.moveTo(ax, ay);
+                ctx.lineTo(ox, oy);
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                ctx.restore();
+                ctx.font = '700 13px sans-serif';
+                ctx.fillStyle = '#475569';
+                ctx.fillText('2R', (cx + ox) / 2, (cy + oy) / 2 + 16);
+            }
+
+            // Góc ở tâm
+            if (showAngle) {
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, Math.min(42, rad * 0.36), rA, rB, minorCCW);
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.24)';
+                ctx.fill();
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                const midMinorDeg = minorCCW ? t2.angA + minorDeg / 2 : t2.angA - minorDeg / 2;
+                const mr = -(midMinorDeg * Math.PI) / 180;
+                const lr = Math.min(62, rad * 0.54);
+                ctx.font = 'bold 15px sans-serif';
+                ctx.fillStyle = '#92400e';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${minorDeg}°`, cx + lr * Math.cos(mr), cy + lr * Math.sin(mr));
+            }
+
+            // Hai bán kính OA, OB
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(ax, ay);
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(bx, by);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            // Dây cung AB
+            const abLen = 2 * t2.R * Math.sin((minorDeg * Math.PI) / 360);
+            const isDiam = minorDeg >= 178 && minorDeg <= 180;
+            if (showChord) {
+                ctx.beginPath();
+                ctx.moveTo(ax, ay);
+                ctx.lineTo(bx, by);
+                ctx.strokeStyle = isDiam ? '#006400' : '#16a34a';
+                ctx.lineWidth = isDiam ? 5.5 : 4;
+                ctx.stroke();
+
+                const mx = (ax + bx) / 2, my = (ay + by) / 2;
+                const txt = `AB = ${fmtVN(abLen)} cm`;
+                ctx.font = 'bold 14px sans-serif';
+                const tw = ctx.measureText(txt).width;
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                ctx.strokeStyle = '#16a34a';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.rect(mx - tw / 2 - 8, my - 13, tw + 16, 26);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#006400';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(txt, mx, my);
+            }
+
+            // Tâm O
+            ctx.beginPath();
+            ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#102a14';
+            ctx.fill();
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillText('O', cx - 14, cy + 16);
+
+            // 2 điểm kéo thả A và B
+            drawPointHandle(ctx, ax, ay, 'A', '#d97706', cx, cy);
+            drawPointHandle(ctx, bx, by, 'B', '#d97706', cx, cy);
+
+            // Cập nhật số liệu
+            const diam = 2 * t2.R;
+            document.getElementById('t2-r-val').textContent = `${fmtVN(t2.R, 1)} cm`;
+            document.getElementById('t2-n-val').textContent = `${sweep}°`;
+            document.getElementById('t2-n').value = Math.min(350, Math.max(10, sweep));
+
+            document.getElementById('t2-out-r').textContent = `${fmtVN(t2.R, 1)} cm`;
+            document.getElementById('t2-out-2r').textContent = `${fmtVN(diam, 1)} cm`;
+            document.getElementById('t2-out-minor').textContent = `${minorDeg}°`;
+            document.getElementById('t2-out-major').textContent = `${majorDeg}°`;
+            document.getElementById('t2-out-ab').textContent = `${fmtVN(abLen, 2)} cm`;
+
+            const badge = document.getElementById('t2-diam-badge');
+            const cmp = document.getElementById('t2-out-cmp');
+            const note = document.getElementById('t2-note');
+
+            if (isDiam) {
+                badge.classList.add('show');
+                cmp.textContent = 'AB = 2R';
+                cmp.style.background = '#006400';
+                cmp.style.color = '#ffffff';
+                note.innerHTML = '<strong>Kết luận Định lí:</strong> Khi góc ở tâm bằng 180°, dây AB đi qua tâm O và là <strong>đường kính – dây lớn nhất của đường tròn</strong>!';
+            } else {
+                badge.classList.remove('show');
+                cmp.textContent = 'AB < 2R';
+                cmp.style.background = '#ffffff';
+                cmp.style.color = '#006400';
+                note.innerHTML = `<strong>Nhận xét:</strong> Dây cung AB = ${fmtVN(abLen)} cm luôn nhỏ hơn đường kính 2R = ${fmtVN(diam, 1)} cm. Kéo góc đến <strong>180°</strong> để dây đạt độ dài lớn nhất!`;
+            }
+        }
+
+        function initTab2() {
+            const canvas = document.getElementById('canvas-tab2');
+            function getPt(e) {
+                const rect = canvas.getBoundingClientRect();
+                const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: cx - rect.left, y: cy - rect.top, w: rect.width, h: rect.height };
+            }
+            function start(e) {
+                const p = getPt(e);
+                const cx = p.w / 2, cy = p.h / 2;
+                const maxPx = Math.min(p.w, p.h) * 0.39;
+                const minPx = Math.min(p.w, p.h) * 0.16;
+                const rad = minPx + ((t2.R - 2) / 8) * (maxPx - minPx);
+                const ax = cx + rad * Math.cos(-(t2.angA * Math.PI) / 180);
+                const ay = cy + rad * Math.sin(-(t2.angA * Math.PI) / 180);
+                const bx = cx + rad * Math.cos(-(t2.angB * Math.PI) / 180);
+                const by = cy + rad * Math.sin(-(t2.angB * Math.PI) / 180);
+
+                if (Math.hypot(p.x - ax, p.y - ay) < 30) { t2.dragging = 'A'; e.preventDefault(); }
+                else if (Math.hypot(p.x - bx, p.y - by) < 30) { t2.dragging = 'B'; e.preventDefault(); }
+            }
+            function move(e) {
+                if (!t2.dragging) return;
+                e.preventDefault();
+                const p = getPt(e);
+                let deg = (-Math.atan2(p.y - p.h / 2, p.x - p.w / 2) * 180) / Math.PI;
+                if (deg < 0) deg += 360;
+                if (t2.dragging === 'A') t2.angA = deg;
+                else t2.angB = deg;
+                drawTab2();
+            }
+            function end() { t2.dragging = null; }
+
+            canvas.addEventListener('mousedown', start);
+            window.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', end);
+            canvas.addEventListener('touchstart', start, { passive: false });
+            window.addEventListener('touchmove', move, { passive: false });
+            window.addEventListener('touchend', end);
+
+            document.getElementById('t2-r').addEventListener('input', e => { t2.R = parseFloat(e.target.value); drawTab2(); });
+            document.getElementById('t2-n').addEventListener('input', e => {
+                t2.angB = (t2.angA + parseInt(e.target.value, 10)) % 360;
+                drawTab2();
+            });
+            ['t2-chk-chord', 't2-chk-minor', 't2-chk-major', 't2-chk-angle', 't2-chk-diam'].forEach(id => {
+                document.getElementById(id).addEventListener('change', drawTab2);
+            });
+        }
+
+        /* =================================================================
+           4. TAB 3: ĐỘ DÀI CUNG & HÌNH QUẠT TRÒN (BÀI 15)
+           ================================================================= */
+        const t3 = { R: 6, n: 90, dragging: false };
+
+        function setTab3Angle(deg) {
+            t3.n = deg;
+            document.getElementById('t3-n').value = deg;
+            drawTab3();
+        }
+
+        function drawTab3() {
+            const canvas = document.getElementById('canvas-tab3');
+            const s = setupCanvas(canvas);
+            if (!s) return;
+            const { ctx, w, h } = s;
+
+            const cx = w / 2, cy = h / 2;
+            const maxPx = Math.min(w, h) * 0.40;
+            const minPx = Math.min(w, h) * 0.16;
+            const rad = minPx + ((t3.R - 2) / 10) * (maxPx - minPx);
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Nền đường tròn
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            const endRad = -(t3.n * Math.PI) / 180;
+
+            // Tô màu hình quạt tròn
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, rad, 0, endRad, true);
+            ctx.closePath();
+            const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, rad);
+            grad.addColorStop(0, 'rgba(0, 100, 0, 0.35)');
+            grad.addColorStop(1, 'rgba(46, 139, 87, 0.22)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            const ax = cx + rad, ay = cy;
+            const bx = cx + rad * Math.cos(endRad), by = cy + rad * Math.sin(endRad);
+
+            // Hai bán kính
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(ax, ay);
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(bx, by);
+            ctx.strokeStyle = '#006400';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Cung tròn nổi bật màu vàng cam
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad, 0, endRad, true);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 7.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Ký hiệu góc ở tâm
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.min(38, rad * 0.36), 0, endRad, true);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            const midRad = endRad / 2;
+            const lr = Math.min(60, rad * 0.56);
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillStyle = '#102a14';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${t3.n}°`, cx + lr * Math.cos(midRad), cy + lr * Math.sin(midRad));
+
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillStyle = '#006400';
+            ctx.fillText(`R = ${t3.R} cm`, cx + rad * 0.5, cy + 20);
+
+            // Tâm O & Điểm A cố định
+            ctx.beginPath();
+            ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#102a14';
+            ctx.fill();
+            ctx.fillText('O', cx - 14, cy + 14);
+
+            ctx.beginPath();
+            ctx.arc(ax, ay, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#006400';
+            ctx.fill();
+            ctx.fillText('A', ax + 18, ay);
+
+            // Điểm B kéo thả
+            drawPointHandle(ctx, bx, by, 'B', '#006400', cx, cy);
+
+            // Cập nhật tỉ lệ & công thức
+            document.getElementById('t3-r-val').textContent = `${t3.R} cm`;
+            document.getElementById('t3-n-val').textContent = `${t3.n}°`;
+
+            const pct = (t3.n / 360) * 100;
+            const fracStr = t3.n === 360 ? '1' : fmtFracHTML(t3.n, 360);
+            document.getElementById('t3-ratio-text').innerHTML = `${fracStr} hình tròn (${fmtVN(pct, 1)}%)`;
+            document.getElementById('t3-ratio-fill').style.width = `${pct}%`;
+
+            const R = t3.R, n = t3.n;
+            document.getElementById('t3-out-c').innerHTML = `${2 * R}π cm <span style="color:#47624b;font-weight:600;">(≈ ${fmtVN(2 * PI_VAL * R)} cm)</span>`;
+            document.getElementById('t3-out-l').innerHTML = `${fmtPiFracHTML(n * R, 180)} cm <span style="color:#92400e;font-weight:600;">(≈ ${fmtVN((n * PI_VAL * R) / 180)} cm)</span>`;
+            document.getElementById('t3-out-s').innerHTML = `${R * R}π cm² <span style="color:#47624b;font-weight:600;">(≈ ${fmtVN(PI_VAL * R * R)} cm²)</span>`;
+            document.getElementById('t3-out-sq').innerHTML = `${fmtPiFracHTML(n * R * R, 360)} cm² <span style="color:#1b7a1b;font-weight:600;">(≈ ${fmtVN((n * PI_VAL * R * R) / 360)} cm²)</span>`;
+        }
+
+        function initTab3() {
+            const canvas = document.getElementById('canvas-tab3');
+            function updateFromPtr(e) {
+                const rect = canvas.getBoundingClientRect();
+                const cx = e.touches ? e.touches[0].clientX : e.clientX;
+                const cy = e.touches ? e.touches[0].clientY : e.clientY;
+                let deg = (-Math.atan2(cy - rect.top - rect.height / 2, cx - rect.left - rect.width / 2) * 180) / Math.PI;
+                if (deg <= 0) deg += 360;
+                let snapped = Math.round(deg / 5) * 5;
+                if (snapped < 10) snapped = 10;
+                if (snapped > 360) snapped = 360;
+                t3.n = snapped;
+                document.getElementById('t3-n').value = snapped;
+                drawTab3();
+            }
+            canvas.addEventListener('mousedown', e => { t3.dragging = true; updateFromPtr(e); });
+            window.addEventListener('mousemove', e => { if (t3.dragging) updateFromPtr(e); });
+            window.addEventListener('mouseup', () => { t3.dragging = false; });
+            canvas.addEventListener('touchstart', e => { t3.dragging = true; e.preventDefault(); updateFromPtr(e); }, { passive: false });
+            window.addEventListener('touchmove', e => { if (t3.dragging) { e.preventDefault(); updateFromPtr(e); } }, { passive: false });
+            window.addEventListener('touchend', () => { t3.dragging = false; });
+
+            document.getElementById('t3-r').addEventListener('input', e => { t3.R = parseInt(e.target.value, 10); drawTab3(); });
+            document.getElementById('t3-n').addEventListener('input', e => { t3.n = parseInt(e.target.value, 10); drawTab3(); });
+        }
+
+        /* =================================================================
+           5. TAB 4: HÌNH VÀNH KHUYÊN & 3 BÀI TẬP THỰC TẾ
+           ================================================================= */
+        let t4Mode = 'annulus';
+        const t4 = {
+            annR: 8, annr: 5,
+            schR: 6, schr: 4,
+            clkT: 15, clkR: 12,
+            pzR: 16, pzK: 8, pzM: 1
+        };
+
+        const t4Headers = {
+            annulus: ['Mô hình Hình vành khuyên (O; R) và (O; r)', 'Điều chỉnh bán kính lớn R và bán kính nhỏ r (luôn đảm bảo R > r)'],
+            school: ['Sân trường THCS Tân An Hội: Bồn hoa & Lối đi', 'Mô phỏng bồn hoa cây xanh hình tròn và lối đi lát gạch 50cm × 50cm bao quanh'],
+            clock: ['Đồng hồ treo tường lớp học 9C3', 'Quan sát phần hình quạt và độ dài cung do đầu kim phút quét qua'],
+            pizza: ['Liên hoan bánh Pizza lớp 9C3', 'Chia đều chiếc bánh Pizza hình tròn thành k miếng hình quạt bằng nhau']
+        };
+
+        function setTab4Mode(mode) {
+            t4Mode = mode;
+            ['annulus', 'school', 'clock', 'pizza'].forEach(m => {
+                document.getElementById('m4-' + m).classList.toggle('active', m === mode);
+                document.getElementById('panel-' + m).style.display = (m === mode) ? 'flex' : 'none';
+            });
+            document.getElementById('t4-canvas-title').innerHTML = `<span class="title-bar"></span> ${t4Headers[mode][0]}`;
+            document.getElementById('t4-canvas-sub').textContent = t4Headers[mode][1];
+            drawTab4();
+        }
+
+        function setClockPreset(mins) {
+            t4.clkT = mins;
+            document.getElementById('t4-clk-t').value = mins;
+            drawTab4();
+        }
+
+        function drawTab4() {
+            const canvas = document.getElementById('canvas-tab4');
+            const s = setupCanvas(canvas);
+            if (!s) return;
+            const { ctx, w, h } = s;
+            ctx.clearRect(0, 0, w, h);
+
+            if (t4Mode === 'annulus') drawAnnulusMode(ctx, w, h);
+            else if (t4Mode === 'school') drawSchoolMode(ctx, w, h);
+            else if (t4Mode === 'clock') drawClockMode(ctx, w, h);
+            else drawPizzaMode(ctx, w, h);
+        }
+
+        function drawAnnulusMode(ctx, w, h) {
+            const cx = w / 2, cy = h / 2;
+            const scale = (Math.min(w, h) * 0.41) / 12;
+            const Rpx = t4.annR * scale, rpx = t4.annr * scale;
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, Rpx, 0, Math.PI * 2, false);
+            ctx.arc(cx, cy, rpx, 0, Math.PI * 2, true);
+            ctx.fillStyle = 'rgba(0, 100, 0, 0.28)';
+            ctx.fill('evenodd');
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, Rpx, 0, Math.PI * 2);
+            ctx.strokeStyle = '#006400';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, rpx, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            // Bán kính R và r
+            const a1 = -Math.PI / 6, a2 = (5 * Math.PI) / 6;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Rpx * Math.cos(a1), cy + Rpx * Math.sin(a1));
+            ctx.strokeStyle = '#006400';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillStyle = '#006400';
+            ctx.fillText(`R = ${t4.annR} cm`, cx + Rpx * 0.62 * Math.cos(a1) - 10, cy + Rpx * 0.62 * Math.sin(a1) - 14);
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + rpx * Math.cos(a2), cy + rpx * Math.sin(a2));
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = '#b45309';
+            ctx.fillText(`r = ${t4.annr} cm`, cx + rpx * 0.55 * Math.cos(a2) - 26, cy + rpx * 0.55 * Math.sin(a2) + 20);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#102a14';
+            ctx.fill();
+            ctx.fillStyle = '#102a14';
+            ctx.fillText('O', cx - 12, cy - 10);
+
+            const diff = t4.annR * t4.annR - t4.annr * t4.annr;
+            document.getElementById('t4-ann-R-val').textContent = `${t4.annR} cm`;
+            document.getElementById('t4-ann-r-val').textContent = `${t4.annr} cm`;
+            document.getElementById('t4-ann-out').innerHTML = `
+                <div class="stat-label" style="color:var(--green-dark);">Diện tích hình vành khuyên S = π(R² − r²)</div>
+                <div style="font-size:1.1rem;font-weight:700;margin-top:4px;">S = π(${t4.annR}² − ${t4.annr}²) = <strong style="color:#006400;font-size:1.3rem;">${diff}π cm²</strong> ≈ <strong style="color:#b45309;font-size:1.25rem;">${fmtVN(diff * PI_VAL)} cm²</strong></div>
+            `;
+        }
+
+        function drawSchoolMode(ctx, w, h) {
+            const cx = w / 2, cy = h / 2;
+            const scale = (Math.min(w, h) * 0.41) / 12;
+            const Rpx = t4.schR * scale, rpx = t4.schr * scale;
+
+            // Lối đi lát gạch
+            ctx.beginPath();
+            ctx.arc(cx, cy, Rpx, 0, Math.PI * 2);
+            ctx.fillStyle = '#fde68a';
+            ctx.fill();
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Vân gạch hướng tâm minh họa
+            ctx.save();
+            ctx.strokeStyle = 'rgba(180, 83, 9, 0.25)';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 16; i++) {
+                const a = (i * Math.PI) / 8;
+                ctx.beginPath();
+                ctx.moveTo(cx + rpx * Math.cos(a), cy + rpx * Math.sin(a));
+                ctx.lineTo(cx + Rpx * Math.cos(a), cy + Rpx * Math.sin(a));
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Bồn hoa cây xanh sân trường
+            const g = ctx.createRadialGradient(cx - 12, cy - 12, 6, cx, cy, rpx);
+            g.addColorStop(0, '#4ade80');
+            g.addColorStop(1, '#006400');
+            ctx.beginPath();
+            ctx.arc(cx, cy, rpx, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+            ctx.strokeStyle = '#064e3b';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Nhãn bồn hoa & bán kính
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText('BỒN HOA', cx, cy - 12);
+            ctx.fillText(`r = ${fmtVN(t4.schr, 1)} m`, cx, cy + 8);
+
+            // Đánh dấu bề rộng lối đi
+            ctx.beginPath();
+            ctx.moveTo(cx + rpx, cy);
+            ctx.lineTo(cx + Rpx, cy);
+            ctx.strokeStyle = '#991b1b';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            ctx.fillStyle = '#991b1b';
+            ctx.fillText(`R = ${fmtVN(t4.schR, 1)} m`, cx, cy + Rpx - 14);
+
+            const diff = t4.schR * t4.schR - t4.schr * t4.schr;
+            const area = diff * PI_VAL;
+            const tiles = Math.ceil(area * 4);
+            document.getElementById('t4-sch-R-val').textContent = `${fmtVN(t4.schR, 1)} m`;
+            document.getElementById('t4-sch-r-val').textContent = `${fmtVN(t4.schr, 1)} m`;
+            document.getElementById('t4-sch-out').innerHTML = `
+                <div>• Diện tích lối đi: <strong>S = π(${fmtVN(t4.schR, 1)}² − ${fmtVN(t4.schr, 1)}²) = ${fmtVN(diff, 2)}π m² ≈ ${fmtVN(area)} m²</strong></div>
+                <div style="margin-top:6px;">• Số viên gạch 50×50cm cần lát (4 viên/m²): <strong style="color:#b45309;font-size:1.25rem;">${tiles} viên gạch</strong></div>
+            `;
+        }
+
+        function drawClockMode(ctx, w, h) {
+            const cx = w / 2, cy = h / 2;
+            const rad = Math.min(w, h) * 0.41;
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad + 10, 0, Math.PI * 2);
+            ctx.fillStyle = '#006400';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            const deg = t4.clkT * 6;
+            const sRad = -Math.PI / 2;
+            const eRad = sRad + (deg * Math.PI) / 180;
+
+            // Quạt kim phút quét qua
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, rad * 0.84, sRad, eRad, false);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
+            ctx.fill();
+
+            // Cung đầu kim đi được
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad * 0.84, sRad, eRad, false);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 6.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Số giờ
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillStyle = '#102a14';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (let i = 1; i <= 12; i++) {
+                const a = ((i * 30 - 90) * Math.PI) / 180;
+                ctx.fillText(String(i), cx + rad * 0.82 * Math.cos(a), cy + rad * 0.82 * Math.sin(a));
+            }
+
+            // Vị trí ban đầu 12h
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx, cy - rad * 0.84);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.restore();
+
+            // Kim phút hiện tại
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + rad * 0.84 * Math.cos(eRad), cy + rad * 0.84 * Math.sin(eRad));
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+            ctx.fillStyle = '#102a14';
+            ctx.fill();
+
+            const lExact = fmtPiFracHTML(deg * t4.clkR, 180);
+            const lApprox = (deg * PI_VAL * t4.clkR) / 180;
+            const sqExact = fmtPiFracHTML(deg * t4.clkR * t4.clkR, 360);
+            const sqApprox = (deg * PI_VAL * t4.clkR * t4.clkR) / 360;
+
+            document.getElementById('t4-clk-t-val').textContent = `${t4.clkT} phút`;
+            document.getElementById('t4-clk-r-val').textContent = `${t4.clkR} cm`;
+            document.getElementById('t4-clk-out').innerHTML = `
+                <div>• Góc ở tâm kim quét qua: <strong>n = ${t4.clkT} × 6° = ${deg}°</strong></div>
+                <div style="margin-top:5px;">• Độ dài cung đầu kim đi được: <strong style="color:#b45309;">l = ${lExact} cm ≈ ${fmtVN(lApprox)} cm</strong></div>
+                <div style="margin-top:5px;">• Diện tích mặt đồng hồ kim quét qua: <strong style="color:#006400;">S<sub>q</sub> = ${sqExact} cm² ≈ ${fmtVN(sqApprox)} cm²</strong></div>
+            `;
+        }
+
+        function drawPizzaMode(ctx, w, h) {
+            const cx = w / 2, cy = h / 2;
+            const rad = Math.min(w, h) * 0.38;
+            const k = t4.pzK;
+            const m = Math.min(t4.pzM, k);
+            const step = (Math.PI * 2) / k;
+
+            for (let i = 0; i < k; i++) {
+                const a1 = -Math.PI / 2 + i * step;
+                const a2 = a1 + step;
+                const isSelected = i < m;
+                const mid = (a1 + a2) / 2;
+                const ox = cx + (isSelected ? 12 : 0) * Math.cos(mid);
+                const oy = cy + (isSelected ? 12 : 0) * Math.sin(mid);
+
+                // Vỏ bánh
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.arc(ox, oy, rad, a1, a2);
+                ctx.closePath();
+                ctx.fillStyle = isSelected ? '#d97706' : '#b45309';
+                ctx.fill();
+
+                // Phô mai
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.arc(ox, oy, rad * 0.87, a1, a2);
+                ctx.closePath();
+                ctx.fillStyle = isSelected ? '#fde047' : '#fef08a';
+                ctx.fill();
+
+                // Đường cắt
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.arc(ox, oy, rad, a1, a2);
+                ctx.closePath();
+                ctx.strokeStyle = isSelected ? '#006400' : '#ffffff';
+                ctx.lineWidth = isSelected ? 3.5 : 2;
+                ctx.stroke();
+
+                // Topping
+                ctx.beginPath();
+                ctx.arc(ox + rad * 0.52 * Math.cos(mid), oy + rad * 0.52 * Math.sin(mid), Math.max(6, rad * 0.08), 0, Math.PI * 2);
+                ctx.fillStyle = '#dc2626';
+                ctx.fill();
+            }
+
+            const nDegOne = 360 / k;
+            const nDegSel = (360 * m) / k;
+            const lExact = fmtPiFracHTML(2 * t4.pzR * m, k);
+            const lApprox = (2 * PI_VAL * t4.pzR * m) / k;
+            const sExact = fmtPiFracHTML(t4.pzR * t4.pzR * m, k);
+            const sApprox = (PI_VAL * t4.pzR * t4.pzR * m) / k;
+
+            document.getElementById('t4-pz-r-val').textContent = `${t4.pzR} cm`;
+            document.getElementById('t4-pz-k-val').textContent = `${k} miếng`;
+            document.getElementById('t4-pz-m-val').textContent = `${m} miếng`;
+            document.getElementById('t4-pz-out').innerHTML = `
+                <div>• Góc ở tâm 1 miếng: <strong>${fmtVN(nDegOne, 1)}°</strong> | Tổng góc <strong>${m} miếng</strong>: <strong>${fmtVN(nDegSel, 1)}°</strong></div>
+                <div style="margin-top:5px;">• Độ dài viền bánh (${m} miếng): <strong style="color:#b45309;">l = ${lExact} cm ≈ ${fmtVN(lApprox)} cm</strong></div>
+                <div style="margin-top:5px;">• Diện tích ${m} miếng Pizza: <strong style="color:#006400;">S = ${sExact} cm² ≈ ${fmtVN(sApprox)} cm²</strong></div>
+            `;
+        }
+
+        // Kiểm tra bài tập vận dụng nhanh (nhập đáp án) cho cả 4 chế độ Tab 4
+        function checkMiniEx(type) {
+            if (type === 'annulus') {
+                const val = parseFloat(document.getElementById('ex-ann-in').value);
+                const fb = document.getElementById('ex-ann-fb');
+                if (val === 64) {
+                    fb.className = 'mini-fb ok';
+                    fb.innerHTML = '✓ Chính xác! S = π(10² − 6²) = π(100 − 36) = <strong>64π cm²</strong>.';
+                } else {
+                    fb.className = 'mini-fb err';
+                    fb.innerHTML = '✕ Chưa đúng. Gợi ý: Áp dụng S = π(R² − r²) = π(10² − 6²) = <strong>64π cm²</strong>.';
+                }
+            } else if (type === 'school') {
+                const val = parseFloat(document.getElementById('ex-sch-in').value);
+                const fb = document.getElementById('ex-sch-fb');
+                if (val === 201) {
+                    fb.className = 'mini-fb ok';
+                    fb.innerHTML = '✓ Chính xác! S = π(5² − 3²) = 16π ≈ 50,24 m². Số gạch cần lát: 50,24 × 4 = 200,96 ⇒ tối thiểu <strong>201 viên gạch</strong>.';
+                } else {
+                    fb.className = 'mini-fb err';
+                    fb.innerHTML = '✕ Chưa đúng. Gợi ý: S = π(5² − 3²) ≈ 50,24 m², nhân 4 viên/m² được 200,96 ⇒ cần tối thiểu <strong>201 viên gạch</strong>.';
+                }
+            } else if (type === 'clock') {
+                const val = parseFloat(document.getElementById('ex-clk-in').value);
+                const fb = document.getElementById('ex-clk-fb');
+                if (val === 18) {
+                    fb.className = 'mini-fb ok';
+                    fb.innerHTML = '✓ Chính xác! 45 phút quay được 45 × 6° = 270°. Độ dài cung l = (270/180) · π · 12 = <strong>18π cm</strong>.';
+                } else {
+                    fb.className = 'mini-fb err';
+                    fb.innerHTML = '✕ Chưa đúng. Gợi ý: l = (n/180)πR = (270/180) · π · 12 = <strong>18π cm</strong> (nhập số 18).';
+                }
+            } else if (type === 'pizza') {
+                const val = parseFloat(document.getElementById('ex-pz-in').value);
+                const fb = document.getElementById('ex-pz-fb');
+                if (val === 48) {
+                    fb.className = 'mini-fb ok';
+                    fb.innerHTML = '✓ Chính xác! Diện tích 1 miếng là (π·12²)/6 = 24π cm² ⇒ 2 miếng là 2 × 24π = <strong>48π cm²</strong>.';
+                } else {
+                    fb.className = 'mini-fb err';
+                    fb.innerHTML = '✕ Chưa đúng. Gợi ý: Cả bánh có diện tích π·12² = 144π cm², chia 6 miếng được 24π cm²/miếng ⇒ 2 miếng bằng <strong>48π cm²</strong>.';
+                }
+            }
+        }
+
+        function initTab4() {
+            const annR = document.getElementById('t4-ann-R'), annr = document.getElementById('t4-ann-r');
+            annR.addEventListener('input', e => {
+                t4.annR = parseInt(e.target.value, 10);
+                annr.max = t4.annR - 1;
+                if (t4.annr >= t4.annR) { t4.annr = t4.annR - 1; annr.value = t4.annr; }
+                drawTab4();
+            });
+            annr.addEventListener('input', e => { t4.annr = parseInt(e.target.value, 10); drawTab4(); });
+
+            const schR = document.getElementById('t4-sch-R'), schr = document.getElementById('t4-sch-r');
+            schR.addEventListener('input', e => {
+                t4.schR = parseFloat(e.target.value);
+                schr.max = t4.schR - 0.5;
+                if (t4.schr >= t4.schR) { t4.schr = t4.schR - 0.5; schr.value = t4.schr; }
+                drawTab4();
+            });
+            schr.addEventListener('input', e => { t4.schr = parseFloat(e.target.value); drawTab4(); });
+
+            document.getElementById('t4-clk-t').addEventListener('input', e => { t4.clkT = parseInt(e.target.value, 10); drawTab4(); });
+            document.getElementById('t4-clk-r').addEventListener('input', e => { t4.clkR = parseInt(e.target.value, 10); drawTab4(); });
+
+            const pzK = document.getElementById('t4-pz-k'), pzM = document.getElementById('t4-pz-m');
+            document.getElementById('t4-pz-r').addEventListener('input', e => { t4.pzR = parseInt(e.target.value, 10); drawTab4(); });
+            pzK.addEventListener('input', e => {
+                t4.pzK = parseInt(e.target.value, 10);
+                pzM.max = t4.pzK;
+                if (t4.pzM > t4.pzK) { t4.pzM = t4.pzK; pzM.value = t4.pzM; }
+                drawTab4();
+            });
+            pzM.addEventListener('input', e => { t4.pzM = parseInt(e.target.value, 10); drawTab4(); });
+        }
+
+        /* =================================================================
+           6. TAB 5: TRÒ CHƠI TRẮC NGHIỆM "CHINH PHỤC ĐƯỜNG TRÒN"
+           ================================================================= */
+        let qzData = [], qzIdx = 0, qzScore = 0, qzLocked = false;
+
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function buildQuiz() {
+            const list = [];
+
+            // 1. Cung & Dây (2 câu)
+            const r1 = pick([4, 5, 6, 7, 8, 9, 10]);
+            list.push({
+                topic: 'Cung & Dây (Bài 14)',
+                q: `Cho đường tròn (O; ${r1} cm). Dây lớn nhất của đường tròn này có độ dài bằng bao nhiêu?`,
+                ok: `${2 * r1} cm`,
+                bad: [`${r1} cm`, `${2 * r1 + 2} cm`, `${r1 + 3} cm`],
+                exp: `Trong một đường tròn, đường kính là dây lớn nhất: 2R = 2 · ${r1} = <strong>${2 * r1} cm</strong>.`
+            });
+
+            const a1 = pick([50, 65, 80, 100, 115, 130, 145]);
+            list.push({
+                topic: 'Cung & Dây (Bài 14)',
+                q: `Trên đường tròn (O), góc ở tâm AOB = ${a1}°. Số đo của cung lớn AnB là:`,
+                ok: `${360 - a1}°`,
+                bad: [`${a1}°`, `${180 - a1}°`, `${360 - a1 - 15}°`],
+                exp: `Số đo cung nhỏ AmB = ${a1}°, suy ra số đo cung lớn AnB = 360° − ${a1}° = <strong>${360 - a1}°</strong>.`
+            });
+
+            // 2. Độ dài cung tròn (2 câu)
+            const arc1 = pick([{ R: 6, n: 60 }, { R: 9, n: 60 }, { R: 6, n: 120 }, { R: 8, n: 90 }, { R: 12, n: 45 }]);
+            const l1 = (arc1.n * arc1.R) / 180;
+            list.push({
+                topic: 'Độ dài cung tròn (Bài 15)',
+                q: `Độ dài cung tròn ${arc1.n}° của đường tròn bán kính R = ${arc1.R} cm là:`,
+                ok: `${l1}π cm`,
+                bad: [`${l1 * 2}π cm`, `${l1 + 1}π cm`, `${Math.max(1, l1 - 1)}π cm`],
+                exp: `Áp dụng công thức l = (n/180)πR = (${arc1.n}/180) · π · ${arc1.R} = <strong>${l1}π cm</strong>.`
+            });
+
+            const arc2 = pick([{ R: 6, n: 90 }, { R: 12, n: 60 }, { R: 9, n: 120 }, { R: 10, n: 180 }]);
+            const l2 = (arc2.n * arc2.R) / 180;
+            list.push({
+                topic: 'Độ dài cung tròn (Bài 15)',
+                q: `Một cung tròn bán kính R = ${arc2.R} cm có độ dài l = ${l2}π cm. Số đo góc ở tâm n chắn cung đó là:`,
+                ok: `${arc2.n}°`,
+                bad: [`${arc2.n / 2}°`, `${Math.min(300, arc2.n + 30)}°`, `${Math.max(30, arc2.n - 30)}°`],
+                exp: `Từ l = (n/180)πR ⇒ n = (180 · l)/(πR) = (180 · ${l2}π)/(π · ${arc2.R}) = <strong>${arc2.n}°</strong>.`
+            });
+
+            // 3. Hình quạt tròn (2 câu)
+            const sec1 = pick([{ R: 6, n: 60 }, { R: 6, n: 90 }, { R: 6, n: 120 }, { R: 12, n: 30 }, { R: 4, n: 90 }]);
+            const sq1 = (sec1.n * sec1.R * sec1.R) / 360;
+            list.push({
+                topic: 'Hình quạt tròn (Bài 15)',
+                q: `Diện tích hình quạt tròn có bán kính R = ${sec1.R} cm và góc ở tâm n = ${sec1.n}° là:`,
+                ok: `${sq1}π cm²`,
+                bad: [`${sq1 * 2}π cm²`, `${sq1 + 3}π cm²`, `${Math.max(2, sq1 - 2)}π cm²`],
+                exp: `Áp dụng S<sub>q</sub> = (n/360)πR² = (${sec1.n}/360) · π · ${sec1.R}² = <strong>${sq1}π cm²</strong>.`
+            });
+
+            const lSec = pick([4, 6, 8, 10]), rSec = pick([3, 4, 5, 6]);
+            const sq2 = (lSec * rSec) / 2;
+            list.push({
+                topic: 'Hình quạt tròn (Bài 15)',
+                q: `Hình quạt tròn bán kính R = ${rSec} cm có độ dài cung l = ${lSec}π cm. Diện tích hình quạt đó bằng:`,
+                ok: `${sq2}π cm²`,
+                bad: [`${lSec * rSec}π cm²`, `${sq2 + 2}π cm²`, `${Math.max(2, sq2 - 2)}π cm²`],
+                exp: `Dùng công thức S<sub>q</sub> = (l · R)/2 = (${lSec}π · ${rSec})/2 = <strong>${sq2}π cm²</strong>.`
+            });
+
+            // 4. Hình vành khuyên & Thực tế sân trường THCS Tân An Hội (2 câu)
+            const sch = pick([{ R: 6, r: 4 }, { R: 5, r: 3 }, { R: 8, r: 6 }, { R: 7, r: 5 }]);
+            const sSch = sch.R * sch.R - sch.r * sch.r;
+            list.push({
+                topic: 'Thực tế: Sân trường THCS Tân An Hội',
+                q: `Tại sân trường THCS Tân An Hội, bồn hoa hình tròn có bán kính r = ${sch.r} m và lối đi lát gạch xung quanh có bán kính ngoài R = ${sch.R} m. Diện tích lối đi là:`,
+                ok: `${sSch}π m²`,
+                bad: [`${(sch.R - sch.r) * (sch.R - sch.r)}π m²`, `${sch.R * sch.R}π m²`, `${sSch + 4}π m²`],
+                exp: `Diện tích lối đi hình vành khuyên là S = π(R² − r²) = π(${sch.R}² − ${sch.r}²) = <strong>${sSch}π m²</strong>.`
+            });
+
+            const ring = pick([{ R: 10, r: 8 }, { R: 9, r: 6 }, { R: 7, r: 3 }, { R: 10, r: 6 }]);
+            const sRing = ring.R * ring.R - ring.r * ring.r;
+            list.push({
+                topic: 'Hình vành khuyên (Bài 15)',
+                q: `Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm (O; ${ring.R} cm) và (O; ${ring.r} cm):`,
+                ok: `${sRing}π cm²`,
+                bad: [`${ring.R - ring.r}π cm²`, `${sRing - 6}π cm²`, `${sRing + 8}π cm²`],
+                exp: `Áp dụng S = π(R² − r²) = π(${ring.R}² − ${ring.r}²) = <strong>${sRing}π cm²</strong>.`
+            });
+
+            // 5. Thực tế đồng hồ lớp học 9C3 & Pizza lớp 9C3 (2 câu)
+            const clk = pick([{ t: 15, R: 12 }, { t: 45, R: 12 }, { t: 20, R: 9 }, { t: 30, R: 10 }]);
+            const cDeg = clk.t * 6;
+            const cLen = (cDeg * clk.R) / 180;
+            list.push({
+                topic: 'Thực tế: Đồng hồ lớp học 9C3',
+                q: `Kim phút đồng hồ lớp học 9C3 dài R = ${clk.R} cm. Trong ${clk.t} phút, đầu kim phút đi được quãng đường dài:`,
+                ok: `${cLen}π cm`,
+                bad: [`${cLen * 2}π cm`, `${cLen + 2}π cm`, `${Math.max(1, cLen - 2)}π cm`],
+                exp: `Trong ${clk.t} phút kim phút quay góc n = ${clk.t} × 6° = ${cDeg}°. Độ dài cung l = (${cDeg}/180) · π · ${clk.R} = <strong>${cLen}π cm</strong>.`
+            });
+
+            const pz = pick([{ R: 12, k: 6 }, { R: 12, k: 8 }, { R: 16, k: 8 }, { R: 10, k: 4 }]);
+            const sPz = (pz.R * pz.R) / pz.k;
+            list.push({
+                topic: 'Thực tế: Bánh Pizza liên hoan lớp 9C3',
+                q: `Trong buổi liên hoan lớp 9C3, một chiếc bánh Pizza bán kính R = ${pz.R} cm được cắt đều thành ${pz.k} miếng. Diện tích mỗi miếng bánh bằng:`,
+                ok: `${sPz}π cm²`,
+                bad: [`${sPz * 2}π cm²`, `${sPz + 4}π cm²`, `${Math.max(2, sPz - 4)}π cm²`],
+                exp: `Diện tích cả bánh là π·${pz.R}² = ${pz.R * pz.R}π cm². Chia đều ${pz.k} miếng được <strong>${sPz}π cm²</strong>.`
+            });
+
+            return shuffle(list);
+        }
+
+        function startQuiz() {
+            qzData = buildQuiz();
+            qzIdx = 0;
+            qzScore = 0;
+            document.getElementById('qz-score').textContent = '0';
+            document.getElementById('qz-card').style.display = 'block';
+            document.getElementById('qz-summary').style.display = 'none';
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            qzLocked = false;
+            const item = qzData[qzIdx];
+            document.getElementById('qz-progress-txt').textContent = `Câu ${qzIdx + 1} / ${qzData.length}`;
+            document.getElementById('qz-topic').textContent = item.topic;
+            document.getElementById('qz-progress-bar').style.width = `${((qzIdx + 1) / qzData.length) * 100}%`;
+            document.getElementById('qz-question').innerHTML = `Câu ${qzIdx + 1}: ${item.q}`;
+
+            const fb = document.getElementById('qz-feedback');
+            fb.className = 'quiz-feedback';
+            document.getElementById('qz-next').style.display = 'none';
+
+            const opts = shuffle([item.ok, ...item.bad]);
+            const letters = ['A', 'B', 'C', 'D'];
+            const box = document.getElementById('qz-options');
+            box.innerHTML = '';
+
+            opts.forEach((txt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt';
+                btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${txt}</span>`;
+                btn.onclick = () => answerQuiz(btn, txt === item.ok, item);
+                box.appendChild(btn);
+            });
+        }
+
+        function answerQuiz(btn, isOk, item) {
+            if (qzLocked) return;
+            qzLocked = true;
+
+            document.querySelectorAll('.quiz-opt').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.includes(item.ok)) b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('qz-feedback');
+            const title = document.getElementById('qz-fb-title');
+            const exp = document.getElementById('qz-fb-explain');
+
+            if (isOk) {
+                qzScore++;
+                document.getElementById('qz-score').textContent = qzScore;
+                fb.className = 'quiz-feedback ok';
+                title.textContent = '✓ Chính xác! Em làm rất tốt.';
+            } else {
+                btn.classList.add('wrong');
+                fb.className = 'quiz-feedback err';
+                title.textContent = `✕ Chưa chính xác! Đáp án đúng là: ${item.ok}`;
+            }
+            exp.innerHTML = `<strong>Giải thích:</strong> ${item.exp}`;
+
+            const nextBtn = document.getElementById('qz-next');
+            nextBtn.textContent = qzIdx === qzData.length - 1 ? 'Xem tổng kết →' : 'Câu tiếp theo →';
+            nextBtn.style.display = 'inline-flex';
+        }
+
+        function nextQuiz() {
+            if (qzIdx < qzData.length - 1) {
+                qzIdx++;
+                renderQuiz();
+            } else {
+                document.getElementById('qz-card').style.display = 'none';
+                document.getElementById('qz-summary').style.display = 'block';
+                document.getElementById('qz-final-score').textContent = qzScore;
+
+                let msg = 'Em hãy quay lại Tab 2, 3, 4 để xem lại công thức và thử sức thêm một lượt nhé!';
+                if (qzScore >= 9) msg = 'Xuất sắc! Em đã làm chủ hoàn toàn kiến thức Bài 14 & Bài 15 Toán 9.';
+                else if (qzScore >= 7) msg = 'Rất tốt! Em đã nắm chắc phần lớn kiến thức, hãy thử thêm lượt mới để đạt 10/10.';
+                else if (qzScore >= 5) msg = 'Khá tốt! Hãy ôn lại thêm phần hình vành khuyên và bài toán thực tế nhé.';
+                document.getElementById('qz-final-msg').textContent = msg;
+            }
+        }
+
+        /* =================================================================
+           7. KHỞI TẠO ỨNG DỤNG
+           ================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            initTab2();
+            initTab3();
+            initTab4();
+            startQuiz();
+        });
+
+        window.addEventListener('resize', () => {
+            if (currentTab === 'tab2') drawTab2();
+            if (currentTab === 'tab3') drawTab3();
+            if (currentTab === 'tab4') drawTab4();
+        });
+
+        /* =================================================================
+           8. BẢO VỆ BẢN QUYỀN & CHỐNG CHỈNH SỬA TÊN TÁC GIẢ
+           ================================================================= */
+        (function initCopyrightGuard() {
+            // Mã hóa thông tin tác giả và đơn vị dưới dạng mã Unicode (ẩn khỏi tìm kiếm văn bản thuần)
+            const _d = (arr) => String.fromCharCode(...arr);
+            const AUTHOR = _d([84,104,7847,121,32,86,245,32,88,117,109,32,76,105,110,104]);
+            const DEPT   = _d([84,7893,32,84,111,225,110,32,45,32,84,105,110,32,104,7885,99]);
+            const SCHOOL = _d([84,114,432,7901,110,103,32,84,72,67,83,32,84,226,110,32,65,110,32,72,7897,105]);
+
+            const HEADER_TXT = `Tác giả: ${AUTHOR} – ${DEPT}`;
+            const FOOTER_TXT = `Sản phẩm dự thi Thiết kế đồ dùng dạy học số | Tác giả: ${AUTHOR} – ${DEPT}, ${SCHOOL} | Năm học 2026–2027`;
+
+            let toastTimer = null;
+            function showGuardToast(msg) {
+                let toast = document.getElementById('guard-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'guard-toast';
+                    toast.className = 'guard-toast';
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+            }
+
+            // 1. Chặn chuột phải (Context Menu)
+            document.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                showGuardToast(`🔒 Bản quyền thuộc về ${AUTHOR} – ${SCHOOL}.`);
+            });
+
+            // 2. Chặn các phím tắt xem nguồn & mở công cụ lập trình (F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C)
+            document.addEventListener('keydown', (e) => {
+                const key = (e.key || '').toUpperCase();
+                const ctrlOrCmd = e.ctrlKey || e.metaKey;
+                const isF12 = key === 'F12' || e.keyCode === 123;
+                const isViewSource = ctrlOrCmd && (key === 'U' || key === 'S');
+                const isDevTools = (ctrlOrCmd && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+                                   (e.metaKey && e.altKey && (key === 'I' || key === 'J' || key === 'C'));
+
+                if (isF12 || isViewSource || isDevTools) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showGuardToast(`🔒 Nội dung được bảo vệ bản quyền (${AUTHOR}).`);
+                    return false;
+                }
+            });
+
+            // 3. Kiểm tra & tự động khôi phục tên tác giả gốc nếu bị sửa hoặc xóa bằng Notepad
+            function enforceAuthorIntegrity() {
+                let tampered = false;
+
+                // Kiểm tra tiêu đề trên thanh Header
+                const hdrText = document.getElementById('copyright-header-text');
+                const hdrWrap = document.getElementById('copyright-header');
+                if (!hdrText || !hdrWrap) {
+                    const topBar = document.querySelector('.header-top');
+                    if (topBar) {
+                        const pill = document.createElement('div');
+                        pill.className = 'author-pill';
+                        pill.id = 'copyright-header';
+                        pill.innerHTML = `<span class="pulse-dot"></span><span id="copyright-header-text">${HEADER_TXT}</span>`;
+                        topBar.appendChild(pill);
+                    }
+                    tampered = true;
+                } else {
+                    if (hdrText.textContent.trim() !== HEADER_TXT) {
+                        hdrText.textContent = HEADER_TXT;
+                        tampered = true;
+                    }
+                    const cs = window.getComputedStyle(hdrWrap);
+                    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.5) {
+                        hdrWrap.style.display = 'flex';
+                        hdrWrap.style.visibility = 'visible';
+                        hdrWrap.style.opacity = '1';
+                        tampered = true;
+                    }
+                }
+
+                // Kiểm tra thẻ thông tin tác giả ở Tab 1
+                const tab1Author = document.getElementById('copyright-tab1');
+                if (tab1Author && tab1Author.textContent.trim() !== AUTHOR) {
+                    tab1Author.textContent = AUTHOR;
+                    tampered = true;
+                }
+
+                // Kiểm tra chân trang (Footer)
+                let footer = document.getElementById('copyright-footer');
+                if (!footer) {
+                    footer = document.createElement('footer');
+                    footer.className = 'app-footer';
+                    footer.id = 'copyright-footer';
+                    footer.textContent = FOOTER_TXT;
+                    document.body.appendChild(footer);
+                    tampered = true;
+                } else {
+                    if (footer.textContent.trim() !== FOOTER_TXT) {
+                        footer.textContent = FOOTER_TXT;
+                        tampered = true;
+                    }
+                    const fcs = window.getComputedStyle(footer);
+                    if (fcs.display === 'none' || fcs.visibility === 'hidden' || parseFloat(fcs.opacity) < 0.5) {
+                        footer.style.display = 'block';
+                        footer.style.visibility = 'visible';
+                        footer.style.opacity = '1';
+                        tampered = true;
+                    }
+                }
+
+                if (tampered) {
+                    showGuardToast(`⚠️ Phát hiện chỉnh sửa trái phép! Đã tự động khôi phục bản quyền: ${AUTHOR}.`);
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                enforceAuthorIntegrity();
+                // Theo dõi thay đổi DOM trực tiếp và kiểm tra định kỳ
+                const observer = new MutationObserver(() => enforceAuthorIntegrity());
+                observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true });
+                setInterval(enforceAuthorIntegrity, 2000);
+            });
+        })();
+    </script>
+</body>
+</html>
